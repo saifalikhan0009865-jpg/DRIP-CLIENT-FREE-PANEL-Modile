@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium File Unlocker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #22c55e;
+            --yt-color: #ff0000;
+            --tg-color: #0088cc;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-gradient);
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+        }
+
+        .file-icon { font-size: 50px; color: var(--primary-color); margin-bottom: 10px; }
+        h2 { color: #1f2937; font-size: 20px; margin-bottom: 5px; }
+        p { color: #6b7280; font-size: 13px; margin-bottom: 20px; }
+
+        .task-container {
+            text-align: left;
+            margin-bottom: 20px;
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 15px;
+        }
+        .task-title { font-weight: 600; font-size: 14px; margin-bottom: 10px; display: block; color: #374151;}
+        
+        .task-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 13px;
+            border: 1px solid #e5e7eb;
+            transition: 0.3s;
+        }
+        .task-item.done { border-color: var(--secondary-color); background: #f0fdf4; pointer-events: none; }
+        .task-item.done i.check-icon { color: var(--secondary-color); }
+        .task-item i.check-icon { color: #d1d5db; }
+
+        .btn {
+            width: 100%; padding: 14px; border: none; border-radius: 12px;
+            font-size: 15px; font-weight: 600; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            gap: 10px; transition: all 0.3s ease; margin-bottom: 12px;
+        }
+
+        .btn-locked { background-color: #e5e7eb; color: #9ca3af; cursor: not-allowed; }
+        #adBtn.unlocked { background-color: var(--primary-color); color: white; cursor: pointer; }
+        #dlBtn.unlocked { background-color: var(--secondary-color); color: white; cursor: pointer; animation: pulse 2s infinite; }
+
+        .progress-container {
+            width: 100%; height: 8px; background: #eee;
+            border-radius: 10px; margin-bottom: 15px; display: none; overflow: hidden;
+        }
+        #progressBar { height: 100%; width: 0%; background: var(--primary-color); transition: width 0.5s linear; }
+
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+        #statusText { font-size: 14px; font-weight: 500; margin-top: 10px; }
+        .timer-box { font-weight: bold; color: var(--primary-color); }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="file-icon"><i class="fas fa-file-shield"></i></div>
+        <h2>DRIP CLIENT FREE PANEL</h2>
+        <p id="mainInstruction">ফাইলটি ডাউনলোড করতে নিচের ধাপগুলো সম্পন্ন করুন</p>
+
+        <div class="task-container">
+            <span class="task-title">ধাপ ১: সোশ্যাল টাস্ক সম্পন্ন করুন</span>
+            
+            <a href="https://youtube.com/@thebuslovers.m?si=3GQJtfN_pcsfFHnx" target="_blank" class="task-item" id="task_yt1" onclick="completeTask('yt1')">
+                <span><i class="fab fa-youtube" style="color:red"></i> Subscribe Channel 1</span>
+                <i class="fas fa-check-circle check-icon"></i>
+            </a>
+
+            <a href="https://youtube.com/@bdbuseditz?si=ajVjyhvmwWTFFPgH" target="_blank" class="task-item" id="task_yt2" onclick="completeTask('yt2')">
+                <span><i class="fab fa-youtube" style="color:red"></i> Subscribe Channel 2</span>
+                <i class="fas fa-check-circle check-icon"></i>
+            </a>
+
+            <a href="https://t.me/+7dAnUHcVFM1mNmY1" target="_blank" class="task-item" id="task_tg" onclick="completeTask('tg')">
+                <span><i class="fab fa-telegram" style="color:#0088cc"></i> Join Telegram Group</span>
+                <i class="fas fa-check-circle check-icon"></i>
+            </a>
+        </div>
+
+        <div class="progress-container" id="progContainer">
+            <div id="progressBar"></div>
+        </div>
+
+        <button id="adBtn" class="btn btn-locked" disabled>
+            <i class="fas fa-lock"></i> Watch Ad to Unlock
+        </button>
+        
+        <button id="dlBtn" class="btn btn-locked" disabled>
+            <i class="fas fa-download"></i> Download File
+        </button>
+
+        <div id="statusText"></div>
+    </div>
+
+    <script>
+        const adBtn = document.getElementById('adBtn');
+        const dlBtn = document.getElementById('dlBtn');
+        const progContainer = document.getElementById('progContainer');
+        const progressBar = document.getElementById('progressBar');
+        const statusText = document.getElementById('statusText');
+
+        const AD_LINK = "https://www.effectivegatecpm.com/vrwwcu9h7t?key=93d7c748b998da1781febd89e8081d4d"; 
+        const MY_FILE_LINK = "https://drive.usercontent.google.com/download?id=1r61kf5yLmhi4ZwrAsblB4ph10Y7WGlvZ&export=download"; 
+        const WAIT_TIME = 25; 
+
+        // পেজ লোড হওয়ার সময় আগের অবস্থা চেক করা
+        window.onload = function() {
+            if(localStorage.getItem('yt1')) markDone('yt1');
+            if(localStorage.getItem('yt2')) markDone('yt2');
+            if(localStorage.getItem('tg')) markDone('tg');
+            
+            checkAllTasks();
+
+            // যদি টাইমার আগে থেকেই চালু থাকে
+            const adStartTime = localStorage.getItem('adStartTime');
+            if(adStartTime) {
+                const elapsed = Math.floor((Date.now() - adStartTime) / 1000);
+                if(elapsed < WAIT_TIME) {
+                    startCountdown(WAIT_TIME - elapsed);
+                } else {
+                    unlockDownload();
+                }
+            }
+        };
+
+        function completeTask(taskName) {
+            localStorage.setItem(taskName, 'true');
+            markDone(taskName);
+            setTimeout(checkAllTasks, 1000); // ইউজার ফিরে আসার জন্য সামান্য সময় দেওয়া
+        }
+
+        function markDone(taskName) {
+            const el = document.getElementById('task_' + taskName);
+            if(el) el.classList.add('done');
+        }
+
+        function checkAllTasks() {
+            if (localStorage.getItem('yt1') && localStorage.getItem('yt2') && localStorage.getItem('tg')) {
+                if(!localStorage.getItem('adStartTime')) {
+                    adBtn.disabled = false;
+                    adBtn.classList.remove('btn-locked');
+                    adBtn.classList.add('unlocked');
+                    adBtn.innerHTML = '<i class="fas fa-eye"></i> Watch Ad to Unlock';
+                    statusText.innerHTML = '<span style="color: #22c55e;">টাস্ক সম্পন্ন! এখন অ্যাডে ক্লিক করুন।</span>';
+                }
+            }
+        }
+
+        adBtn.addEventListener('click', () => {
+            localStorage.setItem('adStartTime', Date.now());
+            window.open(AD_LINK, '_blank');
+            startCountdown(WAIT_TIME);
+        });
+
+        function startCountdown(secondsLeft) {
+            adBtn.style.display = 'none';
+            progContainer.style.display = 'block';
+            let timeLeft = secondsLeft;
+
+            const countdown = setInterval(() => {
+                timeLeft--;
+                let progressPercent = ((WAIT_TIME - timeLeft) / WAIT_TIME) * 100;
+                progressBar.style.width = progressPercent + '%';
+                statusText.innerHTML = `ভেরিফাই হচ্ছে... <span class="timer-box">${timeLeft}</span> সেকেন্ড`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    unlockDownload();
+                }
+            }, 1000);
+        }
+
+        function unlockDownload() {
+            adBtn.style.display = 'none';
+            progContainer.style.display = 'none';
+            dlBtn.disabled = false;
+            dlBtn.classList.remove('btn-locked');
+            dlBtn.classList.add('unlocked');
+            dlBtn.innerHTML = '<i class="fas fa-check-circle"></i> Download Now';
+            document.getElementById('mainInstruction').innerText = "ফাইলটি আনলক করা হয়েছে!";
+            statusText.innerHTML = '<span style="color: #22c55e;">সফলভাবে আনলক হয়েছে!</span>';
+        }
+
+        dlBtn.addEventListener('click', () => {
+            if (!dlBtn.disabled) {
+                window.location.href = MY_FILE_LINK;
+                // ডাউনলোড হয়ে গেলে চাইলে ডাটা ক্লিয়ার করতে পারেন যাতে পরে আবার কাজ করে
+                // localStorage.clear(); 
+            }
+        });
+    </script>
+
+</body>
+</html>
